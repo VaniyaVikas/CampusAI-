@@ -1,0 +1,39 @@
+# Render Blueprint – "New +" → "Blueprint" → pick this repo.   (or create a Web Service by hand
+# with the same Build / Start commands below)
+services:
+  - type: web
+    name: campusai
+    runtime: python
+    plan: free                 # free works; see README for the 2 free-plan limits (sleep + data reset)
+    region: singapore          # closest to India
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python tools/ingest_policies.py --warmup
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GROQ_API_KEY            # paste your key in the Render dashboard
+        sync: false
+      - key: SECRET_KEY              # signs login sessions – Render generates it once
+        generateValue: true
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_MODEL_FAST
+        value: openai/gpt-oss-20b
+      - key: DEBUG
+        value: "false"
+      # ── Email (Render FREE blocks SMTP → use the Brevo HTTPS API) ──
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM_ADDRESS      # a sender address you verified inside Brevo
+        sync: false
+      - key: EMAIL_FROM
+        value: CampusAI
+    # ── Paid plans only: keep students / tickets / chat history across restarts ──
+    # (uncomment these 4 lines AND change `plan: free` to `plan: starter`)
+    # disk:
+    #   name: campusai-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # …and add an env var:  DB_PATH = /var/data/campus.db

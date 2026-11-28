@@ -1,0 +1,33 @@
+# CampusAI v7.1 – versions below are the ones the test-suite was run with.
+# Light on purpose so it fits Render's FREE 512 MB instance (no torch / sentence-transformers).
+
+# ── Web ───────────────────────────────────────────────────────────────────
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-dotenv==1.2.4
+pydantic==2.14.4
+httpx==0.29.0
+
+# ── LLM (Groq) + agents ───────────────────────────────────────────────────
+langgraph==1.2.24
+langchain-core==1.8.5
+langchain-groq==1.2.1
+groq==1.7.0
+tenacity==9.2.1
+
+# ── RAG: policy files → chunks → embeddings → FAISS ───────────────────────
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+faiss-cpu==1.16.0
+fastembed==0.9.1          # ONNX version of all-MiniLM-L6-v2 (same model, ~10x lighter than torch)
+numpy>=1.26,<3
+pypdf==7.2.0              # only needed if you add PDF policy files
+
+# ── Email ─────────────────────────────────────────────────────────────────
+aiosmtplib==5.1.3         # SMTP (local / paid hosting). Brevo/Resend use httpx above.
+
+# ── Tests ─────────────────────────────────────────────────────────────────
+pytest==9.2.0
+
+# Optional heavier alternative to fastembed (not needed):
+#   pip install sentence-transformers langchain-huggingface   and set EMBEDDING_BACKEND=huggingface
