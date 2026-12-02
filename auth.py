@@ -1,14 +1,4 @@
-"""
-auth.py – tiny signed session tokens (v7.1)
 
-Lets the browser stay logged in after a page refresh:
-  login  → server returns a signed token → browser keeps it in localStorage
-  reload → browser sends it to /auth/me → server confirms who it is
-
-Token = base64url("<id>|<type>|<expiry>") + "." + HMAC-SHA256 signature.
-No extra libraries. Set SECRET_KEY in the environment (Render can generate one);
-if it is missing a stable key is derived from the Groq key so logins survive restarts.
-"""
 import base64
 import hashlib
 import hmac

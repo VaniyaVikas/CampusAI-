@@ -1,7 +1,4 @@
-# CampusAI v7.1 – versions below are the ones the test-suite was run with.
-# Light on purpose so it fits Render's FREE 512 MB instance (no torch / sentence-transformers).
 
-# ── Web ───────────────────────────────────────────────────────────────────
 fastapi==0.165.0
 uvicorn[standard]==0.54.0
 python-dotenv==1.2.4

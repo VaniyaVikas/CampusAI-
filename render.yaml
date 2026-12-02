@@ -1,11 +1,10 @@
-# Render Blueprint – "New +" → "Blueprint" → pick this repo.   (or create a Web Service by hand
-# with the same Build / Start commands below)
+
 services:
   - type: web
     name: campusai
     runtime: python
-    plan: free                 # free works; see README for the 2 free-plan limits (sleep + data reset)
-    region: singapore          # closest to India
+    plan: free                 
+    region: singapore          
     buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python tools/ingest_policies.py --warmup
     startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -30,10 +29,4 @@ services:
         sync: false
       - key: EMAIL_FROM
         value: CampusAI
-    # ── Paid plans only: keep students / tickets / chat history across restarts ──
-    # (uncomment these 4 lines AND change `plan: free` to `plan: starter`)
-    # disk:
-    #   name: campusai-data
-    #   mountPath: /var/data
-    #   sizeGB: 1
-    # …and add an env var:  DB_PATH = /var/data/campus.db
+   

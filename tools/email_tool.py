@@ -1,21 +1,4 @@
-"""
-tools/email_tool.py  (v7.1)
 
-Email now works on Render too.
-
-WHY: Render's FREE web services block outbound SMTP ports (25 / 465 / 587), so Gmail-SMTP
-     simply times out there.  Email APIs use normal HTTPS (port 443), which is never blocked.
-
-PROVIDERS  (EMAIL_PROVIDER=auto picks the first one that is configured)
-  1. Brevo   – set BREVO_API_KEY (+ EMAIL_FROM_ADDRESS = a sender you verified in Brevo)
-               free plan ~300 emails/day, no domain needed
-  2. Resend  – set RESEND_API_KEY (+ EMAIL_FROM_ADDRESS on a domain you verified in Resend)
-  3. SMTP    – SMTP_USER / SMTP_PASS (Gmail app-password).  Works locally and on paid Render.
-
-Public API (unchanged):  send_email(to, subject, body) -> bool
-New:                     send_email_detailed(...) -> (ok, provider, message)
-                         active_provider() -> "brevo" | "resend" | "smtp" | "none"
-"""
 import asyncio
 import logging
 import re

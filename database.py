@@ -1,7 +1,4 @@
-"""
-database.py – CampusAI SQLite Database
-Students, Admins, Chat History, Tickets, Deadlines, Notices
-"""
+
 import os, sqlite3, hashlib, uuid, logging
 from pathlib import Path
 from datetime import datetime, date

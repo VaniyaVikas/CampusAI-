@@ -1,12 +1,4 @@
-"""
-agents/policy_agent.py  (v7.1)
 
-Retrieval is handled by rag.py, which builds / loads the index AUTOMATICALLY at
-server start (no manual ingest step).  Order of preference:
-    1. FAISS semantic search  + keyword re-rank   (normal mode)
-    2. BM25 keyword search over the same policy chunks (if no embedding model could
-       be loaded, e.g. low memory / no network) – the chatbot still answers from policies.
-"""
 import re
 import logging
 from typing import List

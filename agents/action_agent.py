@@ -1,14 +1,4 @@
-"""
-agents/action_agent.py
 
-FIX LIST:
-1. safe_invoke for retry protection
-2. Language enum comparison fixed (was comparing enum to string)
-3. Response generation respects emotion_detected (more empathetic if frustrated/urgent)
-4. ActionRecord construction handles all DecisionOutcome values
-5. form_map expanded with more intent keywords
-6. Ticket always generated (not only for email scenarios)
-"""
 import uuid
 import logging
 
@@ -44,16 +34,16 @@ def _determine_action_type(state: AgentState) -> ActionType:
     intent  = state.get("intent", "")
     outcome = (state.get("decision") or {}).get("outcome")
 
-    # Complaints → ticket
+    
     if "grievance" in intent or "complaint" in intent:
         return ActionType.TICKET_CREATE
 
-    # Form-related intents → form suggestion
+   
     form_keywords = ("form", "atkt", "admission", "hall_ticket", "register", "placement")
     if any(k in intent for k in form_keywords):
         return ActionType.FORM_SUGGESTION
 
-    # Email if student address provided
+    
     if state.get("student_email"):
         return ActionType.EMAIL_REPLY
 
@@ -61,16 +51,16 @@ def _determine_action_type(state: AgentState) -> ActionType:
 
 
 def action_agent(state: AgentState) -> AgentState:
-    """LangGraph node: generate student-facing response and determine action."""
+   
     llm      = get_llm(temperature=0.3, fast=False)
     decision = state.get("decision")
     emotion  = state.get("emotion_detected", "neutral")
 
-    # FIX: safe language comparison – Language is a str enum
+    
     lang = state.get("detected_language")
     if lang is None:
         lang = Language.UNKNOWN
-    # Normalise to string for comparison
+    
     lang_val = lang.value if hasattr(lang, "value") else str(lang)
 
     lang_note = {
@@ -114,7 +104,7 @@ def action_agent(state: AgentState) -> AgentState:
 
     action_type = _determine_action_type(state)
 
-    # Form suggestion mapping
+   
     form_name  = None
     intent     = state.get("intent", "")
     FORM_MAP   = {
@@ -134,7 +124,7 @@ def action_agent(state: AgentState) -> AgentState:
 
     ticket_id = f"TICKET-{uuid.uuid4().hex[:8].upper()}"
 
-    # FIX: always create an action; subject reflects both intent and outcome
+    
     outcome_label = (
         decision["outcome"].value
         if decision and hasattr(decision.get("outcome"), "value")

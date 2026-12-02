@@ -1,9 +1,4 @@
-"""
-graph.py - CampusAI v7.0 with Smart Routing
-- Greetings/general → direct LLM response (no policy needed)
-- Policy queries → full 5-agent pipeline
-- General chat (hi, how are you, jokes, etc.) → friendly response
-"""
+
 import logging
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, END

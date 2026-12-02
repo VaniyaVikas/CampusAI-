@@ -1,19 +1,4 @@
-"""
-tools/ingest_policies.py  (v7.1)
 
-You normally NEVER need to run this: the server builds / reloads the policy index
-automatically every time it starts (see rag.py).  It exists for two reasons:
-
-  • Render BUILD step  →  python tools/ingest_policies.py --warmup
-        downloads the embedding model into data/model_cache and saves the FAISS index,
-        so the live server starts instantly and does not depend on the network.
-  • Manual rebuild      →  python tools/ingest_policies.py --force
-
-Usage:
-    python tools/ingest_policies.py              # build only if policies changed
-    python tools/ingest_policies.py --warmup     # same, tuned for deploy builds
-    python tools/ingest_policies.py --force      # always rebuild
-"""
 import os
 import sys
 import argparse

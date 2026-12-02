@@ -1,17 +1,4 @@
-"""
-agents/supervisor_agent.py
 
-FIX LIST:
-1. JSON extraction now uses multi-strategy approach (same as other agents)
-2. Force-approve check happens BEFORE the LLM call to prevent wasted API calls
-3. LLM call uses safe_invoke() with retry protection
-4. Uses fast model (8b) — supervisor only needs boolean + short string output
-5. Supervisor no longer crashes on parse error; gracefully approves with warning
-6. Added supervisor_severity to state output
-7. Reduced prompt tokens — shorter prompt = fewer parse issues with small models
-8. Approval logic: low-confidence decisions with INSUFFICIENT_INFO are auto-approved
-   (they are valid outcomes, not errors)
-"""
 import json
 import re
 import logging
@@ -23,7 +10,6 @@ from llm_factory import get_llm, safe_invoke
 
 logger = logging.getLogger(__name__)
 
-# FIX: Shorter, cleaner prompt → fewer parse issues
 SYSTEM_PROMPT = """You are a Supervisor Agent validating college admin AI decisions.
 
 Review the query, policy summary, decision, and response draft.
@@ -100,7 +86,7 @@ def supervisor_agent(state: AgentState) -> AgentState:
     final_response = state.get("final_response", "")
     policy_summary = state.get("policy_summary", "")
 
-    # FIX: If no decision exists, create a fallback and approve it
+   
     if decision is None:
         return {
             **state,
@@ -173,7 +159,7 @@ def supervisor_agent(state: AgentState) -> AgentState:
         }
 
     except Exception as e:
-        # FIX: parse/network error → approve with warning, don't block the pipeline
+        
         logger.error(f"SupervisorAgent error (approving by default): {e}")
         return {
             **state,

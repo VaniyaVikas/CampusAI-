@@ -1,21 +1,4 @@
-"""
-llm_factory.py  (v7.1)
-Returns a Groq LangChain chat model that keeps working even when Groq retires models.
 
-WHY THIS CHANGED
-  Groq retired llama-3.1-8b-instant and llama-3.3-70b-versatile for free/developer
-  accounts on 2026-08-16 (and several other models before/after that).  Any .env,
-  Render variable or old code still pointing at them fails with "model_decommissioned".
-
-WHAT IT DOES NOW
-  1. Old / retired model names are mapped to their official replacements automatically.
-  2. The list of models that are really live on your Groq account is checked once
-     (cached) – dead models are skipped, so a retired name never reaches the API.
-  3. If the main model fails (retired, 429 rate-limit, outage) the next model in the
-     chain answers instead – every Groq model has its own rate-limit bucket.
-  4. gpt-oss / qwen "reasoning" models get reasoning settings that stop them from
-     burning the whole token budget on hidden thinking (which gave empty answers).
-"""
 import logging
 import re
 import threading

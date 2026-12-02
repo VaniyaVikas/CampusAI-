@@ -1,10 +1,4 @@
-"""
-state.py – Shared AgentState TypedDict flowing through every LangGraph node.
 
-FIX: Added emotion_detected, spam_flag, bm25_scores fields.
-     Made all Optional fields truly Optional with defaults for safety.
-     Added confidence_explanation for better transparency.
-"""
 from __future__ import annotations
 from typing import TypedDict, Optional, List, Any
 from enum import Enum

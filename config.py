@@ -1,4 +1,4 @@
-"""config.py – CampusAI Complete Configuration (v7.1 – Render ready)"""
+
 import os
 from dotenv import load_dotenv
 load_dotenv()

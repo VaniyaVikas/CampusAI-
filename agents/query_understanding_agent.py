@@ -1,7 +1,4 @@
-"""
-agents/query_understanding_agent.py - CampusAI v7.0
-Enhanced with better general query detection
-"""
+
 import json
 import re
 import logging

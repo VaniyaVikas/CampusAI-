@@ -1,14 +1,4 @@
-"""
-agents/decision_agent.py
 
-FIX LIST:
-1. More robust JSON extraction (same multi-strategy as QueryAgent)
-2. DecisionOutcome enum coercion with explicit fallback
-3. confidence always a float in [0, 1]
-4. Added confidence_explanation field (used by Supervisor for better validation)
-5. If spam_flag=True, short-circuit with INSUFFICIENT_INFO immediately
-6. safe_invoke for retry protection
-"""
 import json
 import re
 import logging
@@ -57,9 +47,7 @@ def _extract_json(raw: str) -> dict:
 
 
 def decision_agent(state: AgentState) -> AgentState:
-    """LangGraph node: apply retrieved policy to produce a decision."""
-
-    # FIX: short-circuit if spam detected
+    
     if state.get("spam_flag"):
         fallback = DecisionRecord(
             outcome=DecisionOutcome.INSUFFICIENT_INFO,
@@ -96,18 +84,18 @@ def decision_agent(state: AgentState) -> AgentState:
         raw    = safe_invoke(llm, messages, context="DecisionAgent")
         parsed = _extract_json(raw)
 
-        # FIX: safe outcome enum conversion
+        
         outcome_str = str(parsed.get("outcome", "insufficient_info")).lower()
         try:
             outcome = DecisionOutcome(outcome_str)
         except ValueError:
             outcome = DecisionOutcome.INSUFFICIENT_INFO
 
-        # FIX: clamp confidence to [0, 1]
+       
         confidence = float(parsed.get("confidence", 0.5))
         confidence = max(0.0, min(1.0, confidence))
 
-        # FIX: enforce rule — low confidence → insufficient_info
+       
         if confidence < 0.55 and outcome not in (
             DecisionOutcome.INSUFFICIENT_INFO,
         ):

@@ -1,4 +1,4 @@
-"""api.py – CampusAI Complete Backend v7.1 (Render ready)"""
+
 import os, time, uuid, asyncio, logging
 from contextlib import asynccontextmanager
 from pathlib import Path
